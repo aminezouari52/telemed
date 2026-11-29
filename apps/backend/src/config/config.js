@@ -40,9 +40,6 @@ const envVarsSchema = Joi.object()
       .default(30)
       .description("AI assistant messages each user may send per hour"),
     CLERK_SECRET_KEY: Joi.string().required().description("Clerk Secret Key"),
-    CLERK_JWT_KEY: Joi.string()
-      .optional()
-      .description("Clerk JWT public key (PEM) for networkless verification"),
     ADMIN_EMAIL: Joi.string()
       .email()
       .optional()
@@ -118,7 +115,6 @@ module.exports = {
   },
   clerk: {
     secretKey: envVars.CLERK_SECRET_KEY,
-    jwtKey: envVars.CLERK_JWT_KEY,
     // Session tokens carry the origin that minted them (`azp`); rejecting other
     // origins stops tokens issued to a different app from being replayed here.
     authorizedParties: [envVars.WEB_FRONTEND_URL.replace(/\/+$/, "")],

@@ -34,7 +34,6 @@ const authCheck = async (req, res, next) => {
   try {
     claims = await verifyToken(req.headers.authtoken, {
       secretKey: config.clerk.secretKey,
-      jwtKey: config.clerk.jwtKey,
       authorizedParties: config.clerk.authorizedParties,
     });
   } catch {
